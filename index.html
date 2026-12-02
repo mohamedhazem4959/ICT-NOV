@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ICT November Revision – Grade 7 Quiz</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#1b2030;--mut:#5d6578;--bd:#d9deea;--pri:#2f5bea;--ok:#1b7f47;--okbg:#e2f5ea;--no:#c0302b;--nobg:#fde9e8;--hd:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12151c;--card:#1b1f2a;--tx:#e8ebf3;--mut:#9aa3b8;--bd:#2c3345;--pri:#6c8cff;--ok:#5fd18b;--okbg:#17321f;--no:#ff7b76;--nobg:#3a1c1b;--hd:#1b1f2a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12151c;--card:#1b1f2a;--tx:#e8ebf3;--mut:#9aa3b8;--bd:#2c3345;--pri:#6c8cff;--ok:#5fd18b;--okbg:#17321f;--no:#ff7b76;--nobg:#3a1c1b;--hd:#1b1f2a}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 120px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--hd);border-bottom:1px solid var(--bd);z-index:9;padding:10px 16px}
+.wrap{max-width:760px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:1.05rem;margin:0}
+.score{font-weight:700;color:var(--pri)}
+.bar{height:6px;background:var(--bd);border-radius:6px;margin:8px 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pri);transition:width .3s}
+.tabs{display:flex;gap:8px}
+.tabs button{flex:1;padding:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+main{padding:16px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.q{margin:0 0 10px;font-weight:600}
+.opts{display:grid;gap:8px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{text-align:left;padding:10px 12px;border:1px solid var(--bd);background:transparent;color:var(--tx);border-radius:8px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.no{background:var(--nobg);border-color:var(--no);color:var(--no);font-weight:600}
+.fb{margin:8px 0 0;font-size:.9rem;color:var(--mut);min-height:0}
+#result{display:none;text-align:center}
+#result h2{margin:0 0 4px;font-size:2rem;color:var(--pri)}
+#result button{margin-top:10px;padding:10px 20px;border:0;border-radius:8px;background:var(--pri);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.rs{background:transparent;border:1px solid var(--bd);color:var(--tx);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><h1>ICT November Revision · Grade 7</h1><span class="score" id="score">Score: 0 / 48</span><button class="rs" id="reset">Restart</button></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="tabs"><button class="on" data-t="tf" id="tTf"></button><button data-t="mc" id="tMc"></button></div>
+</div></header>
+<main><div class="wrap">
+  <section id="tf" class="on"></section>
+  <section id="mc"></section>
+  <div class="card" id="result"><h2 id="pct"></h2><p id="msg"></p><button id="again">Try again</button></div>
+</div></main>
+<script>
+const TF=[
+["Removing unused programs slows down your computer.",0],
+["Modern operating systems do not include a list of drivers for many external devices.",0],
+["Removing unused programs frees up storage space on the disk.",1],
+["A driver is a file or files that the operating system installs to use the new external device with its full features.",1],
+["Plug and play feature is the operating system shutting down the computer.",0],
+["The operating system helps you uninstall the program.",1],
+["YouTube is one of the email service providers.",0],
+["To obtain one of the Gmail services, a Google account must be created.",1],
+["One of the features of using email is ease of use.",1],
+["Email is considered a manual communication system.",0],
+["One of the most important uses of email is exchanging messages and attachments.",1],
+["An email cannot be sent to more than one person in a single sending process.",0],
+["One of the disadvantages of using email is spam messages.",1],
+["Email is considered a direct communication tool.",0],
+["Gmail is one of the email service providers.",1],
+["To obtain one of the Gmail services, you must create a Google account.",1],
+["To log out of your Gmail account, click on “Sign in”.",0],
+["A username is a unique, distinctive name that is not reserved by anyone else.",1],
+["Software service and applications over the Internet is known as sharing and exchanging files locally.",0],
+["The service of storing, sharing and accessing files any time from any place is called cloud storage.",1],
+["Cloud computing is defined as a model of databases.",1],
+["One of the word processor programs through the cloud is Google Docs.",1],
+["Cloud storage service stores files and folders locally on the computer.",0],
+["Electronic resource sharing service is defined as sharing and exchanging files with others over the Internet.",1],
+["To access “Google Meet” service, you must have a bank account.",0],
+["If you are invited to join a session on “Google Meet”, a meeting link must be sent to you.",1],
+["Through Google Docs you can make calls, group video, share screen and chat.",0],
+["To express your opinion in an organized way during a Google Meet meeting, you can raise your hand.",1],
+["To invite others to join “Google Meet”, a meeting link must be sent to them.",1],
+["“Google Meet” is one of the indirect communication tools.",0],
+["A database is an organized collection of data related to a specific subject.",1],
+["A data table is a non-essential element in building databases.",0],
+["It is difficult to use databases on websites.",0],
+["Databases are used to store student data in schools.",1],
+["A data table is the only source of data within a database.",1],
+["We use databases to track inventory in stores.",1]
+];
+const MC=[
+["Modern operating systems include a list of ………… for many external devices.",["Malware","Viruses","Songs","Drivers"],3],
+["Removing unused programs leads to ………….",["Slow computer","Savings in storage space","Difficulty using the device","The computer has stopped working"],1],
+["Email is considered a ………….",["Tool for direct communication","Tool for indirect communication","Manual dialing system","Text file"],1],
+["One of the advantages of using email is ………….",["The speed of sending and receiving messages is very high","Annoying messages (spam)","Fraud","Viruses"],0],
+["E-mail is ………….",["Manual communication system","Digital communication system","Direct communication system","Viral system"],1],
+["A Google Account consists of ………….",["User name and password","User name only","Password only","Your friend’s name"],0],
+["Communication is one of the areas of using cloud computing applications in daily life, using ………….",["Email","Software and applications","Cloud computing","Google Sheets"],0],
+["One of the famous cloud computing service providers is ………….",["Google Docs","Google Sheets","Google Classroom","Google Cloud Platform"],3],
+["Google Meet is ………….",["Graphic service only","Audio service only","Storage service","Video conference service"],3],
+["To create a meeting for next week through Google Meet, choose ………….",["Start an instant meeting","Create a meeting for later","Stop sharing","Share screen"],1],
+["You should use ………… program if you have a large amount of complex data.",["Excel","Access","Word","Paint"],1],
+["In a data table, each ………… represents one record of data.",["Row","Column","Cell","File"],0]
+];
+const N=TF.length+MC.length;
+const sets={tf:{d:TF.map(([q,a])=>[q,["✔ True","✘ False"],a?0:1]),a:[]},mc:{d:MC,a:[]}};
+const $=id=>document.getElementById(id);
+
+function build(){
+  for(const k in sets){
+    const s=sets[k],box=$(k);box.innerHTML="";s.a=Array(s.d.length).fill(null);
+    s.d.forEach(([q,o,c],i)=>{
+      const card=document.createElement("div");card.className="card";
+      const p=document.createElement("p");p.className="q";p.textContent=(i+1)+". "+q;
+      const w=document.createElement("div");w.className="opts"+(k==="tf"?" two":"");
+      const fb=document.createElement("p");fb.className="fb";
+      o.forEach((t,j)=>{
+        const b=document.createElement("button");b.className="opt";b.textContent=t;
+        b.onclick=()=>{
+          s.a[i]=j;
+          [...w.children].forEach((x,n)=>{x.disabled=true;if(n===c)x.classList.add("ok");else if(n===j)x.classList.add("no")});
+          fb.textContent=j===c?"Correct!":"Not quite. Correct answer: "+o[c];
+          update();
+        };
+        w.appendChild(b);
+      });
+      card.append(p,w,fb);box.appendChild(card);
+    });
+  }
+  update();
+}
+function tally(k){const s=sets[k];let r=0,n=0;s.a.forEach((v,i)=>{if(v!==null){n++;if(v===s.d[i][2])r++}});return[r,n,s.d.length]}
+function update(){
+  const [a,an,at]=tally("tf"),[b,bn,bt]=tally("mc");
+  const right=a+b,done=an+bn;
+  $("score").textContent="Score: "+right+" / "+N;
+  $("prog").style.width=(done/N*100)+"%";
+  $("tTf").textContent="True / False ("+a+"/"+at+")";
+  $("tMc").textContent="MCQ ("+b+"/"+bt+")";
+  const res=$("result");
+  if(done===N){
+    const pc=Math.round(right/N*100);
+    $("pct").textContent=right+" / "+N+" ("+pc+"%)";
+    $("msg").textContent="True/False: "+a+"/"+at+" · MCQ: "+b+"/"+bt+" — "+(pc>=90?"Excellent work!":pc>=70?"Good job, keep revising!":"Review the wrong answers and try again.");
+    res.style.display="block";
+  }else res.style.display="none";
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  $("tf").classList.toggle("on",b.dataset.t==="tf");$("mc").classList.toggle("on",b.dataset.t==="mc");
+  window.scrollTo(0,0);
+});
+function restart(){build();window.scrollTo(0,0)}
+$("reset").onclick=restart;$("again").onclick=restart;
+build();
+</script>
+</body>
+</html>
